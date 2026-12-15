@@ -1,5 +1,12 @@
 # Gene duplication shaped the origin and evolution of the vertebrate olfactory combinatorial code
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22178952.svg)](https://doi.org/10.5281/zenodo.22178952)
+[![Preprint](https://img.shields.io/badge/preprint-bioRxiv-b31b1b)](https://doi.org/10.64898/2026.08.31.747588)
+[![License](https://img.shields.io/github/license/cgenomicslab/olfactory-receptors)](LICENSE)
+![Python](https://img.shields.io/badge/python-3.10-blue)
+[![Data](https://img.shields.io/badge/data-M2OR-informational)](https://m2or.chemsensim.fr/)
+[![Model](https://img.shields.io/badge/model-PLinter-blueviolet)](https://github.com/cgenomicslab/PLinter)
+
 This repository contains all necessary scripts to reproduce the analysis presented in [Zirdeli et al., 2026 (bioRxiv)](https://doi.org/10.64898/2026.08.31.747588).
 
 A model trained on measured receptor–odorant bioassays predicts a binding probability for
