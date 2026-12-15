@@ -6,11 +6,11 @@ receptor–odorant pairs and their precomputed embeddings.
 ## `Data_Preparation/`
 
 [`extract_pairs.ipynb`](Data_Preparation/extract_pairs.ipynb) turns `Data/m2or_pairs.csv`
-into `processed/m2or_pairs_model.csv` — 52,175 rows, 3,066 positive.
+into `processed/m2or_pairs_model.csv`: 52,175 rows, 3,066 positive.
 
 | Column | Is |
 |---|---|
-| `Sequence` | the assayed amino-acid sequence — the join key everywhere downstream |
+| `Sequence` | the assayed amino-acid sequence, the join key everywhere downstream |
 | `Responsive` | the label, 0/1 |
 | `seq_id` | receptor id, 1,399 unique |
 | `smiles_id` | molecule id, 754 unique |

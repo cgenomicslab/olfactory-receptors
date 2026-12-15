@@ -74,9 +74,9 @@ gap as a 21st amino acid instead would let columns the ancestor never had change
 
 A node number is a position in the rooted tree. Three of them carry most of the paper:
 
-* `node_1` — the common ancestor of all 433 human ORs
-* `node_2` — the class I ancestor, 62 receptors
-* `node_3` — the class II ancestor, 371 receptors
+* `node_1`, the common ancestor of all 433 human ORs
+* `node_2`, the class I ancestor, 62 receptors
+* `node_3`, the class II ancestor, 371 receptors
 
 For any other node, read its descendants off the tree:
 
