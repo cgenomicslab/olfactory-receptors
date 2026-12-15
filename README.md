@@ -1,11 +1,9 @@
 # Gene duplication shaped the origin and evolution of the vertebrate olfactory combinatorial code
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22178952.svg)](https://doi.org/10.5281/zenodo.22178952)
 [![Preprint](https://img.shields.io/badge/preprint-bioRxiv-b31b1b)](https://doi.org/10.64898/2026.08.31.747588)
-[![License](https://img.shields.io/github/license/cgenomicslab/olfactory-receptors)](LICENSE)
-![Python](https://img.shields.io/badge/python-3.10-blue)
-[![Data](https://img.shields.io/badge/data-M2OR-informational)](https://m2or.chemsensim.fr/)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22178952-1682D4)](https://doi.org/10.5281/zenodo.22178952)
 [![Model](https://img.shields.io/badge/model-PLinter-blueviolet)](https://github.com/cgenomicslab/PLinter)
+[![Data](https://img.shields.io/badge/data-M2OR-informational)](https://m2or.chemsensim.fr/)
 
 This repository contains all necessary scripts to reproduce the analysis presented in [Zirdeli et al., 2026 (bioRxiv)](https://doi.org/10.64898/2026.08.31.747588).
 
