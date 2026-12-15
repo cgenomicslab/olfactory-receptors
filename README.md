@@ -3,7 +3,7 @@
 This repository contains all necessary scripts to reproduce the analysis presented in [Zirdeli et al., 2026 (bioRxiv)](https://doi.org/10.64898/2026.08.31.747588).
 
 A model trained on measured receptor–odorant bioassays predicts a binding probability for
-every receptor × odorant pair. 
+every receptor × odorant pair.
 
 ![Project schema](olfaction_logo.png)
 
@@ -15,12 +15,16 @@ every receptor × odorant pair.
 git clone https://github.com/cgenomicslab/olfactory-receptors.git
 cd olfactory-receptors
 
-conda env create -f olfaction-env.yaml         
+conda env create -f olfaction-env.yaml
 conda activate olfactory-receptors
 
-python scripts/download_zenodo_data.py      
-python scripts/check_reproducibility.py     
+python scripts/download_zenodo_data.py
+python scripts/check_reproducibility.py
 ```
+
+`check_reproducibility.py` says whether every figure can be redrawn and every analysis rerun.
+After rerunning the notebooks, `python scripts/compare_tables.py` says whether the tables came
+out the same as the committed ones.
 
 ---
 
@@ -29,11 +33,13 @@ python scripts/check_reproducibility.py
 ```
 Data/                  the M2OR bioassay pairs, as downloaded
 Model_Inputs/          what the model reads: the modelling table, and the embeddings
-Phylogenetic_Analysis/ alignments and trees                        
+Phylogenetic_Analysis/ alignments and trees
 Ancestral_Receptor_
   Reconstruction/      the 432 reconstructed ancestral sequences
-Downstream_Analysis/   what the predictions say                      
+Downstream_Analysis/   what the predictions say
 Chemicals/             odorants against a natural-product background
+Structures/            predicted structures of four ancestors and their binding sites
+Supplementary_Material/ the analyses behind the Supplementary Notes and Tables
 scripts/               download, checks, shared code
 ```
 
@@ -46,7 +52,7 @@ scripts/               download, checks, shared code
    (52,175 pairs)                        (754 molecules)
          |                                      |
          v                                      v
-  receptor sequences  --> ESM-C 300M      MolFormer
+  receptor sequences  --> ESM-C 300M      MoLFormer
          |                (960-d)          (768-d)
          |                    \              /
          |                     \            /
@@ -67,7 +73,7 @@ scripts/               download, checks, shared code
 ## Data and citation
 
 Large files are archived on Zenodo at
-[10.5281/zenodo.22178953](https://doi.org/10.5281/zenodo.22178953), with a SHA-256 for each
+[10.5281/zenodo.22178952](https://doi.org/10.5281/zenodo.22178952), with a SHA-256 for each
 in [`zenodo_manifest.json`](zenodo_manifest.json). `download_zenodo_data.py` checks them on
 arrival.
 

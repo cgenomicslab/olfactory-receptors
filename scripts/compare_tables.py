@@ -18,7 +18,8 @@ import pandas as pd
 
 REPO = Path(__file__).resolve().parents[1]
 TABLE_DIRS = ["Downstream_Analysis/extant_receptors/results",
-              "Downstream_Analysis/ancestral_receptors/results"]
+              "Downstream_Analysis/ancestral_receptors/results",
+              "Downstream_Analysis/combinatorial_code/results"]
 RTOL, ATOL = 1e-6, 1e-9
 
 

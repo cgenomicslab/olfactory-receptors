@@ -38,6 +38,11 @@ THIN = Side(style="thin", color="BBBBB8")
 import sys  # noqa: E402
 sys.path.insert(0, str(REPO / "scripts"))
 from functional_groups import FUNCTIONAL_GROUPS as FG_SMARTS  # noqa: E402
+sys.path.insert(0, str(REPO / "Downstream_Analysis/scripts"))
+from activation_code import ACTIVATION_GROUPS  # noqa: E402  (the nine groups of the class and cluster tests)
+
+# The paper numbers the activation clusters I to VI; the analysis tables carry C1 to C6.
+ROMAN_CLUSTER = {f"C{i}": r for i, r in enumerate(["I", "II", "III", "IV", "V", "VI"], start=1)}
 
 DESCRIPTORS_22 = [
     ("MolWt", "molecular weight (Da)", "bulk", "yes"),
@@ -69,12 +74,12 @@ DESCRIPTORS_22 = [
 def datasets():
     rows = [
         ("Receptor–odorant assays", "M2OR export", "53,444 observations",
-         "42,917 human, 10,243 mouse, remainder primate and bovine; 3,124 (5.8%) positive",
+         "42,917 human, 10,243 mouse, 284 from 14 other mammals; 3,124 (5.8%) positive",
          "https://m2or.chemsensim.fr/"),
         ("Receptor–odorant assays", "after removing mixture records", "52,175 observations",
          "1,399 unique receptor sequences (589 wild type, 810 mutants), 754 odorants; 3,066 (5.9%) positive", ""),
         ("Receptor–odorant assays", "testable human pairs", "23,782 pairs",
-         "409 of 433 human receptors with at least one measured result; 4.74% bind", ""),
+         "409 of 433 human receptors with at least one experimental result; 4.74% bind", ""),
         ("Receptor sequences", "human class A GPCRs (Pfam PF00001)", "722 sequences",
          "hmmsearch --cut_ga against the one-protein-per-gene human proteome", "https://www.uniprot.org"),
         ("Receptor sequences", "six-species olfactory receptors (Pfam PF13853)", "584 sequences",
@@ -91,16 +96,17 @@ def datasets():
         ("Natural products", "COCONUT, release 08-2026", "720,445 molecules",
          "parent structures, deduplicated on recomputed InChIKey, odorants removed",
          "https://coconut.naturalproducts.net"),
-        ("Odour descriptors", "Leffingwell and GoodScents via Pyrfume", "—",
-         "joined to molecules on InChIKey", "https://pyrfume.org"),
-        ("Taxonomy", "NCBI Taxonomy", "—",
-         "COCONUT organism strings resolved in three passes; ~94% resolved",
+        ("Odour descriptors", "Leffingwell and GoodScents via Pyrfume", "5,785 molecules; 575 M2OR odorants with a descriptor",
+         "merged and deduplicated on InChIKey; joined to the M2OR panel on InChIKey, 144 distinct descriptors",
+         "https://pyrfume.org"),
+        ("Taxonomy", "NCBI Taxonomy", "40,408 taxa",
+         "COCONUT organism names resolved in three passes; 66,161 of 69,135 distinct names resolved (95.7%)",
          "https://www.ncbi.nlm.nih.gov/taxonomy"),
         ("Domain models", "Pfam via InterPro", "PF00001, PF13853",
          "gathering thresholds used throughout", "https://www.ebi.ac.uk/interpro/"),
     ]
     frame = pd.DataFrame(rows, columns=["Category", "Dataset or step", "Size", "Notes", "Source"])
-    title = "Supplementary Table 9 | Datasets, filtering steps and sources"
+    title = "Supplementary Table 4 | Datasets, filtering steps and sources"
     return [("", frame)], title
 
 
@@ -114,44 +120,24 @@ def receptors():
     frame["OR_class"] = frame["OR_class"].str.replace("_", " ").str.lower()
     frame = frame.rename(columns={"leaf_id": "tree_tip", "OR_class": "receptor_class",
                                   "n_ligands": "ligands_called"})
-    frame = frame[["uniprot", "tree_tip", "receptor_class", "ligands_called", "orphan"]]
+    genes = pd.read_csv(REF.parent / "gene_names.csv")
+    frame = frame.merge(genes, on="uniprot", how="left")
+    frame = frame[["uniprot", "gene_name", "tree_tip", "receptor_class", "ligands_called", "orphan"]]
     frame = frame.sort_values(["receptor_class", "ligands_called"],
                               ascending=[True, False]).reset_index(drop=True)
-    title = "Supplementary Table 3 | The 433 human olfactory receptors"
-    return [("", frame)], title
+    return [("", frame)]
 
 
 def panels():
-    rows = [(name, smarts, "functional group", "Figs. 2c, 3e, 4d; Extended Data Figs. 4b, 6b")
+    rows = [(name, smarts, "functional group",
+             "class, cluster, ancestral-node and chemical-space comparisons" if name in ACTIVATION_GROUPS
+             else "ancestral-node and chemical-space comparisons only")
             for name, smarts in FG_SMARTS.items()]
     rows += [(name, "", f"descriptor — {desc}",
-              "Extended Data Figs. 3d, 6b" + ("; shift-vector space (Fig. 3e)" if in13 == "yes" else ""))
+              "chemical-space comparisons" + ("; the 13 descriptors of the chemical shift" if in13 == "yes" else ""))
              for name, desc, _, in13 in DESCRIPTORS_22]
     frame = pd.DataFrame(rows, columns=["Name", "SMARTS pattern", "Kind", "Used in"])
-    title = "Supplementary Table 13 | Functional-group and descriptor panels"
-    return [("", frame)], title
-
-
-def calibration():
-    pairs = pd.read_csv(REF / "model_check_pairs.csv",
-                        usecols=["experimental", "probability"])
-    y = pairs["experimental"].to_numpy().astype(int)
-    p = pairs["probability"].to_numpy()
-    rows = []
-    for cut in np.round(np.arange(0.500, 0.996, 0.005), 3):
-        pred = (p >= cut).astype(int)
-        tp = int(((pred == 1) & (y == 1)).sum()); fp = int(((pred == 1) & (y == 0)).sum())
-        fn = int(((pred == 0) & (y == 1)).sum()); tn = int(((pred == 0) & (y == 0)).sum())
-        prec = tp / (tp + fp) if tp + fp else np.nan
-        rec = tp / (tp + fn) if tp + fn else np.nan
-        f1 = 2 * prec * rec / (prec + rec) if prec and rec else np.nan
-        den = np.sqrt(float(tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
-        mcc = (tp * tn - fp * fn) / den if den else np.nan
-        rows.append((cut, pred.mean() * 100, tn, fp, fn, tp, prec, rec, f1, mcc))
-    frame = pd.DataFrame(rows, columns=["threshold", "predicted_binding_rate_pct", "TN", "FP",
-                                        "FN", "TP", "precision", "recall", "F1", "MCC"])
-    frame = frame.round(4)
-    title = "Supplementary Table 11 | Model calibration over the 23,782 measured receptor–odorant pairs"
+    title = "Supplementary Table 3 | Functional-group and descriptor panels"
     return [("", frame)], title
 
 
@@ -165,7 +151,8 @@ def clusters():
     summary = pd.read_csv(REF / "cluster_summary.csv")
     tags = pd.read_csv(REF / "cluster_tag_enrichment.csv")
     tags = tags[tags["fdr"] < 0.05].copy()
-    tags["cluster"] = tags["cluster"].map(cluster_numbers())
+    tags["cluster"] = tags["cluster"].map(cluster_numbers()).map(ROMAN_CLUSTER)
+    summary["cluster"] = summary["cluster"].map(ROMAN_CLUSTER)
     tags = tags.sort_values(["cluster", "obs_exp"], ascending=[True, False])
     tags = tags.rename(columns={"n": "cluster_n", "obs": "molecules_with_tag",
                                 "tag_total": "tag_total_in_panel", "exp": "expected",
@@ -174,89 +161,65 @@ def clusters():
                  "expected", "fold_enrichment", "P", "q"]].round(4)
     blocks = [("Cluster medians and functional-group percentages", summary),
               ("Odour-tag enrichments significant after correction", tags)]
-    title = "Supplementary Table 4 | The six odorant activation clusters, in full"
-    return blocks, title
+    return blocks
 
 
 def odorants():
     desc = pd.read_csv(REF / "cluster_odorants.csv")
     themes = pd.read_csv(REF / "odorant_clusters.csv").drop_duplicates("cluster")
     desc["cluster_theme"] = desc["cluster"].map(dict(zip(themes["cluster"], themes["theme"])))
-    desc["cluster"] = desc["cluster_tag"]
+    desc["cluster"] = desc["cluster_tag"].map(ROMAN_CLUSTER)
     desc = desc.drop(columns="cluster_tag").rename(columns={"sml": "molecule_id"})
     front = ["molecule_id", "SMILES", "cluster", "cluster_theme"]
     frame = desc[front + [c for c in desc.columns if c not in front]]
-    title = "Supplementary Table 12 | The 687 odorants with at least one predicted binder"
-    return [("", frame)], title
+    return [("", frame)]
 
 
 def nodes():
     nodes = pd.read_csv(ANC / "table1_nodes.csv")
-    stages = pd.read_csv(ANC / "table1_stages.csv")
-    blocks = [("Ancestral nodes at the founding duplications", nodes),
-              ("Stages of the code", stages)]
-    title = "Supplementary Table 7 | Ancestral node repertoires at the founding duplications"
-    return blocks, title
+    # The analysis table counts every node against its parent. Node 5 is the class II
+    # ancestor of the paper, and the paper counts it against node 0, so its three counts
+    # are taken from the node 0 -> node 5 comparison instead.
+    loss = pd.read_csv(ANC / "loss_selectivity.csv").set_index("branch_fig").loc["0 -> 5"]
+    gain = pd.read_csv(ANC / "dup_chemistry.csv")
+    gained = int(gain.loc[gain["branch_fig"] == "0 -> 5", "n_gained"].iloc[0])
+    nodes["compared_with"] = nodes["node_fig"].map({1: "node 0", 2: "node 0", 3: "node 1",
+                                                    4: "node 1", 5: "node 0"})
+    row = nodes["node_fig"] == 5
+    nodes.loc[row, ["retained", "gained", "lost"]] = [int(loss["kept"]), gained, int(loss["lost"])]
+    assert int(nodes.loc[row, "ligands"].iloc[0]) == int(loss["kept"]) + gained
+    front = ["node_fig", "node_id", "OR_class", "human_ORs", "ligands", "compared_with"]
+    nodes = nodes[front + [c for c in nodes.columns if c not in front]]
+    blocks = [("", nodes)]
+    return blocks
 
 
 def duplications():
     chem = pd.read_csv(ANC / "dup_chemistry.csv")
-    variants = pd.read_csv(ANC / "orthogonality_variants.csv")
-    checks = pd.read_csv(ANC / "orthogonality_crosschecks.csv")
+    # The table reports the whole gained set of each class ancestor.
+    whole = "gained_ligands == 'all gained ligands'"
+    angle = pd.read_csv(ANC / "shift_angle.csv").query(whole)
+    controls = pd.read_csv(ANC / "shift_angle_controls.csv").query(whole)
     loss = pd.read_csv(ANC / "loss_selectivity.csv")
     blocks = [("Gain-set functional-group enrichment", chem),
-              ("Shift-vector angle under four definitions of the shift", variants),
-              ("Cross-checks on the angle", checks),
+              ("Angle between the two shifts, against random gain sets and the bootstrap", angle),
+              ("The angle with correlated descriptors removed and with acid and aromatic flags regressed out", controls),
               ("Was loss chemically selective?", loss)]
-    title = "Supplementary Table 8 | Controls behind the two founding duplications"
-    return blocks, title
-
-
-def chemspace_controls():
-    smd = pd.read_csv(CHEM / "coconut_matched_smd.csv")
-    auc = pd.read_csv(CHEM / "coconut_matched_auc.csv")
-    knn = pd.read_csv(CHEM / "knn_enrichment.csv")
-    knn_null = pd.read_csv(CHEM / "robust_knn_null.csv")
-    scaffold = pd.read_csv(CHEM / "robust_scaffold_auc.csv")
-    blocks = [("Covariate balance before and after matching", smd),
-              ("Separability of odorants from their matched controls", auc),
-              ("Separability under a Bemis-Murcko scaffold split", scaffold),
-              ("Neighbourhood enrichment", knn),
-              ("Neighbourhood enrichment against matched and random nulls", knn_null)]
-    title = "Supplementary Table 14 | Chemical-space controls"
-    return blocks, title
-
-
-def enrichment():
-    path = pd.read_csv(CHEM / "pathway_enrichment.csv")
-    fg = pd.read_csv(CHEM / "fg_enrichment.csv")
-    fg_seeds = pd.read_csv(CHEM / "robust_fg_matched.csv")
-    # The compositional test (c07): mean share of a molecule's sources per kingdom,
-    # with bacteria taken at domain rank, as drawn in Fig. 4b.
-    ranks = pd.read_csv(CHEM / "organism_rank_enrichment.csv")
-    king = pd.concat([
-        ranks[(ranks["rank"] == "kingdom")
-              & ranks.taxon.isin(["Viridiplantae", "Metazoa", "Fungi"])],
-        ranks[(ranks["rank"] == "domain") & (ranks.taxon == "Bacteria")],
-    ])
-    recovery = pd.read_csv(REF / "pathway_association.csv")
-    blocks = [("Biosynthetic pathway, odorants vs other natural products (Fig. 4c)", path),
-              ("Functional groups, odorants vs other natural products (Fig. 4d)", fg),
-              ("Matched functional-group odds ratios under five matching seeds", fg_seeds),
-              ("Source-organism composition by kingdom (Fig. 4b)", king),
-              ("Recovery of pathway labels by two partitions of the same molecules", recovery)]
-    title = "Supplementary Table 6 | Enrichment statistics behind Fig. 4 and the cluster pathway result"
-    return blocks, title
+    return blocks
 
 
 def model_comparison():
-    summary = pd.read_csv(SUPP / "model_comparison/Tables/model_comparison_summary.csv")
+    benchmark = SUPP / "model_benchmark/Tables"
     held_out = pd.read_csv(SUPP / "model_runs/Tables/held_out_test_metrics.csv")
-    earlier = pd.read_csv(SUPP / "model_comparison/Tables/earlier_attempts.csv").drop(columns="source")
-    blocks = [("The binding model on the held-out test pairs of each training run", held_out),
-              ("Baselines on random, unseen-receptor and unseen-odorant splits", summary),
-              ("Earlier models trained on M2OR", earlier)]
-    title = "Supplementary Table 1 | Performance of the binding model and of other models"
+    blocks = [("The protein-ligand interaction model on the held-out test pairs of each training run", held_out),
+              ("Every predictor on the three splits, mean and s.d. over the five seeds",
+               pd.read_csv(benchmark / "benchmark_scores.csv")),
+              ("Every run behind those means", pd.read_csv(benchmark / "benchmark_runs.csv")),
+              ("The protein-ligand interaction model against EvOlf and against the lookup",
+               pd.read_csv(benchmark / "benchmark_contrasts.csv")),
+              ("Boltz-2 on a balanced sample of the seed 0 test pairs",
+               pd.read_csv(benchmark / "boltz_scores.csv"))]
+    title = "Supplementary Table 5 | Performance of the protein–ligand interaction model and of other models"
     return blocks, title
 
 
@@ -270,7 +233,7 @@ def calling_rule_and_runs():
               ("The matrix at fixed probability cuts", pd.read_csv(rules / "matrix_at_fixed_cuts.csv")),
               ("Extant results from each training run", pd.read_csv(runs / "extant_by_run.csv")),
               ("Ancestral results from each training run", pd.read_csv(runs / "ancestral_by_run.csv"))]
-    title = "Supplementary Table 2 | The main results under other calling rules and from each training run"
+    title = "Supplementary Table 6 | The main results under other calling rules and from each training run"
     return blocks, title
 
 
@@ -283,31 +246,39 @@ def cluster_number():
               ("Odorants equally distant from two medoids", pd.read_csv(tables / "tied_odorants.csv")),
               ("Barcode distance against odour-descriptor distance, without clustering",
                pd.read_csv(tables / "mantel_barcode_descriptor.csv"))]
-    title = "Supplementary Table 5 | Choice and stability of the six activation clusters"
-    return blocks, title
+    return blocks
 
 
-def ancestral_confidence():
-    frame = pd.read_csv(SUPP / "ancestral_confidence/Tables/ancestral_node_confidence.csv")
-    title = "Supplementary Table 10 | Posterior probability and support of the 432 reconstructed ancestors"
-    return [("", frame)], title
+def receptors_and_odorants():
+    """Supplementary Table 7: the two inventories, one block each."""
+    return ([("The 433 human olfactory receptors", receptors()[0][1]),
+             ("The 687 odorants with at least one predicted binder", odorants()[0][1])],
+            "Supplementary Table 7 | The human receptors and the odorants of the activation matrix")
 
 
+def clusters_and_choice():
+    """Supplementary Table 1: the clusters in full, then the choice and stability of six."""
+    return (clusters() + cluster_number(),
+            "Supplementary Table 1 | The six odorant activation clusters, their choice and their stability")
+
+
+def ancestral_nodes_and_duplications():
+    """Supplementary Table 2: the founding repertoires and what each class ancestor gained."""
+    return (nodes() + duplications(),
+            "Supplementary Table 2 | The founding duplications: ancestral repertoires and what each class gained")
+
+
+# Seven tables, numbered in the order the manuscript first cites them. The chemical-space tests are
+# Source Data of Fig. 5, and the confidence of the 432 reconstructed ancestors is in
+# Supplementary_Material/ancestral_confidence/.
 TABS = [
-    ("S1 Model comparison", model_comparison),
-    ("S2 Rules and runs", calling_rule_and_runs),
-    ("S3 Receptors", receptors),
-    ("S4 Clusters", clusters),
-    ("S5 Cluster number", cluster_number),
-    ("S6 Enrichment stats", enrichment),
-    ("S7 Ancestral nodes", nodes),
-    ("S8 Duplications", duplications),
-    ("S9 Datasets", datasets),
-    ("S10 Ancestral confidence", ancestral_confidence),
-    ("S11 Calibration", calibration),
-    ("S12 Odorants", odorants),
-    ("S13 Panels", panels),
-    ("S14 Chemspace controls", chemspace_controls),
+    ("S1 Clusters", clusters_and_choice),
+    ("S2 Ancestral nodes", ancestral_nodes_and_duplications),
+    ("S3 Panels", panels),
+    ("S4 Datasets", datasets),
+    ("S5 Model comparison", model_comparison),
+    ("S6 Rules and runs", calling_rule_and_runs),
+    ("S7 Receptors and odorants", receptors_and_odorants),
 ]
 
 

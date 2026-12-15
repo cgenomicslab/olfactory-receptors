@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Code for: Gene duplication shaped the origin and evolution of the vertebrate olfactory combinatorial code"
+type: software
+license: MIT
+repository-code: "https://github.com/cgenomicslab/olfactory-receptors"
+authors:
+  - family-names: Zirdeli
+    given-names: Iordana
+    affiliation: "Institute of Molecular Biology and Biotechnology (IMBB), FORTH"
+  - family-names: Georgoulis
+    given-names: Elias
+    affiliation: "Institute of Applied and Computational Mathematics, FORTH"
+  - family-names: Pyrris
+    given-names: Yiannis
+    affiliation: "Institute of Molecular Biology and Biotechnology (IMBB), FORTH"
+  - family-names: Pantazis
+    given-names: Yannis
+    affiliation: "Institute of Applied and Computational Mathematics, FORTH"
+  - family-names: Pittis
+    given-names: Alexandros A.
+    affiliation: "Institute of Molecular Biology and Biotechnology (IMBB), FORTH"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.22178952
+    description: "Data archive (predictions, embeddings, chemical-space intermediates, ASR runs)"
+preferred-citation:
+  type: article
+  title: "Gene duplication shaped the origin and evolution of the vertebrate olfactory combinatorial code"
+  authors:
+    - family-names: Zirdeli
+      given-names: Iordana
+    - family-names: Georgoulis
+      given-names: Elias
+    - family-names: Pyrris
+      given-names: Yiannis
+    - family-names: Pantazis
+      given-names: Yannis
+    - family-names: Pittis
+      given-names: Alexandros A.
+  journal: "bioRxiv"
+  year: 2026
+  doi: 10.64898/2026.08.31.747588

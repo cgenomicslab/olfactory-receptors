@@ -15,6 +15,7 @@ import argparse
 import importlib
 import json
 import re
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -61,13 +62,21 @@ GROUPS = {
         "the tables the figures are drawn from, the chemical-space map and the tree drawings",
         [
             Item("Downstream_Analysis/extant_receptors/results", "Fig. 2, Table 1, Ext. Data 2-4",
-                 "run Downstream_Analysis/extant_receptors/e01-e05", is_dir=True),
-            Item("Downstream_Analysis/ancestral_receptors/results", "Fig. 3, Ext. Data 5-6",
-                 "run Downstream_Analysis/ancestral_receptors/a01-a07", is_dir=True),
-            Item("Chemicals/results/fg_enrichment.csv", "Fig. 4d"),
-            Item("Chemicals/results/universe.parquet", "Fig. 4a, Ext. Data 7", CHEMICALS),
-            Item("Chemicals/results/umap.npy", "Fig. 4a, Ext. Data 7", CHEMICALS),
-            Item("Chemicals/results/embed_index.csv", "Fig. 4a, Ext. Data 7", CHEMICALS),
+                 "run Downstream_Analysis/extant_receptors/e01-e09", is_dir=True),
+            Item("Downstream_Analysis/ancestral_receptors/results", "Fig. 3, Ext. Data 5",
+                 "run Downstream_Analysis/ancestral_receptors/a01-a05 and a08", is_dir=True),
+            Item("Downstream_Analysis/combinatorial_code/results", "Fig. 4",
+                 "run Downstream_Analysis/combinatorial_code/k01-k02", is_dir=True),
+            Item("Structures/results", "Fig. 3h, 3i, Ext. Data 5c-g",
+                 "run Structures/s01-s07", is_dir=True),
+            Item("Chemicals/results/window_kingdom_stats.csv", "Fig. 5b, 5e"),
+            Item("Chemicals/results/window_pathways.csv", "Fig. 5d"),
+            Item("Chemicals/results/window_functional_groups.csv", "Fig. 5c"),
+            Item("Chemicals/results/panel_universe_join.csv", "receptor classes on the map, no published figure"),
+            Item("Chemicals/results/organism_rank_enrichment_september.csv", "Ext. Data 6c, 6d"),
+            Item("Chemicals/results/universe.parquet", "Fig. 5a, Ext. Data 6", CHEMICALS),
+            Item("Chemicals/results/umap.npy", "Fig. 5a, Ext. Data 6", CHEMICALS),
+            Item("Chemicals/results/embed_index.csv", "Fig. 5a, Ext. Data 6", CHEMICALS),
             Item(DRAWINGS + "hGPCR.1.svg", "Fig. 1a"),
             Item(DRAWINGS + "six_species.itol.svg", "Fig. 1c"),
             Item(DRAWINGS + "six_species_clade_support.svg", "Fig. 1d"),
@@ -98,10 +107,10 @@ GROUPS = {
         "embeddings, the chemical-space pipeline and the per-node ancestral runs",
         [
             Item("Model_Inputs/Embeddings/proteins/gpcr_esmc_300m_embeddings",
-                 "ESM-C arrays of the 722 class A GPCRs, for the Fig. 1 embedding maps", f"{ZENODO} --embeddings",
+                 "ESM-C arrays of the 722 class A GPCRs, for Fig. 1b and Ext. Data 1b, 1d", f"{ZENODO} --embeddings",
                  required=False, is_dir=True),
             Item("Model_Inputs/Embeddings/proteins/reference_tree_esmc_300m_embeddings",
-                 "ESM-C arrays of the 584 six-species receptors, for the Fig. 1 embedding maps", f"{ZENODO} --embeddings",
+                 "ESM-C arrays of the 584 six-species receptors, for Fig. 1e and Ext. Data 1c, 1e", f"{ZENODO} --embeddings",
                  required=False, is_dir=True),
             Item("Model_Inputs/Embeddings/proteins/m2or_esmc_300m_embeddings",
                  "ESM-C arrays of the 1,399 M2OR receptors", f"{ZENODO} --embeddings-full",
@@ -203,6 +212,24 @@ ABSOLUTE_PATH = re.compile(
 )
 
 
+def tracked(pattern):
+    """The files of the repository itself, not of the working copy around it.
+
+    Only what git tracks is published, so a local script the repository ignores must not
+    count against the clone. Outside a git checkout, for instance in an archive of the
+    repository, every matching file is scanned instead.
+    """
+    try:
+        listed = subprocess.run(["git", "-C", str(REPO), "ls-files", "-z", pattern],
+                                capture_output=True, text=True, check=True).stdout
+        paths = [REPO / name for name in listed.split("\0") if name]
+        if paths:
+            return paths
+    except Exception:
+        pass
+    return [path for path in REPO.rglob(pattern) if ".git" not in path.parts]
+
+
 def check_paths(quiet=False):
     """Scan code and notebooks for hard-coded absolute paths.
 
@@ -218,13 +245,13 @@ def check_paths(quiet=False):
             for match in ABSOLUTE_PATH.finditer(line):
                 offenders.setdefault(path, []).append((number, match.group(1)[:80]))
 
-    for path in REPO.rglob("*.py"):
-        if ".git" in path.parts or "__pycache__" in path.parts:
+    for path in tracked("*.py"):
+        if "__pycache__" in path.parts:
             continue
         scan(path.relative_to(REPO), path.read_text(errors="ignore"))
 
-    for path in REPO.rglob("*.ipynb"):
-        if ".git" in path.parts or ".ipynb_checkpoints" in path.parts:
+    for path in tracked("*.ipynb"):
+        if ".ipynb_checkpoints" in path.parts:
             continue
         try:
             notebook = json.loads(path.read_text(errors="ignore"))

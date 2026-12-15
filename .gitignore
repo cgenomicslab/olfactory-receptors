@@ -226,6 +226,7 @@ __marimo__/
 # copy avoids the two drifting apart.
 /METHODS.md
 METHODS_DRAFT.md
+METHODS_DRAFT_*.md
 
 # The per-node runs packaged for Zenodo, kept next to the folder they came from. 1.15 GB,
 # far over GitHub's 100 MB per-file limit, so it is local only. Rebuild it with
@@ -262,6 +263,7 @@ METHODS_DRAFT.md
 !/Chemicals/results/fg_enrichment.csv
 !/Chemicals/results/pathway_enrichment.csv
 !/Chemicals/results/organism_rank_enrichment.csv
+!/Chemicals/results/organism_rank_enrichment_september.csv
 !/Chemicals/results/panel_universe_join.csv
 !/Chemicals/results/coconut_matched_auc.csv
 !/Chemicals/results/coconut_matched_smd.csv
@@ -270,20 +272,26 @@ METHODS_DRAFT.md
 !/Chemicals/results/robust_knn_null.csv
 !/Chemicals/results/robust_scaffold_auc.csv
 !/Chemicals/results/aquatic_sources_panel.csv
-# Only the paper plots are committed; c13 also draws working plots, kept local.
+!/Chemicals/results/window_kingdom_stats.csv
+!/Chemicals/results/window_pathways.csv
+!/Chemicals/results/window_functional_groups.csv
+# Only the paper plots are committed; c11 also draws working plots, kept local.
 /Chemicals/figures/*
 !/Chemicals/figures/odorant_map.svg
-!/Chemicals/figures/organism_kingdom.svg
-!/Chemicals/figures/biosynthetic_pathway.svg
-!/Chemicals/figures/functional_groups_matched.svg
+!/Chemicals/figures/window_weight_boiling_point.svg
+!/Chemicals/figures/window_pathways.svg
+!/Chemicals/figures/window_functional_groups.svg
+!/Chemicals/figures/window_organisms.svg
 !/Chemicals/figures/aromatic_map.svg
 !/Chemicals/figures/aromatic_vs_aliphatic.svg
 !/Chemicals/figures/receptor_class_map_class_I.svg
 !/Chemicals/figures/receptor_class_map_shared.svg
 !/Chemicals/figures/receptor_class_map_class_II.svg
 !/Chemicals/figures/receptor_class_volatility.svg
-!/Chemicals/figures/organism_order.svg
-!/Chemicals/figures/organism_family.svg
+!/Chemicals/figures/organism_order_five.svg
+!/Chemicals/figures/organism_family_five.svg
+!/Chemicals/figures/organism_order_all.svg
+!/Chemicals/figures/organism_family_all.svg
 # Prediction data comes from Zenodo, not Git: see Downstream_Analysis/README.md.
 # ASR_Predictions_RefTree is re-included because it holds analysis code and small
 # reference tables rather than model output.
@@ -345,6 +353,8 @@ METHODS_DRAFT.md
 # Superseded whole-repository results dump, replaced by the manuscript itself.
 /results_overview.html
 /results_overview.pdf
+/Olfaction_manuscript*.pdf
+/SI.pdf
 
 # The preprint PDF itself. It lives on bioRxiv; no reason to carry 4.3 MB of it here.
 /2026.08.31.747588v1.full.pdf
@@ -357,6 +367,7 @@ METHODS_DRAFT.md
 /Chemicals/results/aquatic_sources.csv
 /Chemicals/results/aquatic_taxa_seen.csv
 /Chemicals/figures/FIGURE_LEGENDS.md
+/Downstream_Analysis/extant_receptors/figures/FIGURE_LEGENDS.md
 
 # Figure pages: build output, and local archives of retired notebooks and outputs
 /figures/_build/
@@ -366,6 +377,7 @@ METHODS_DRAFT.md
 /Chemicals/results_section*.txt
 
 /Supplementary_Material/supplementary_tables/Supplementary_Tables.xlsx
+.~lock.*#
 
 # Phylogenetic_Analysis: not part of the paper
 /Phylogenetic_Analysis/data/ReferenceTree/PF00001.060925_DeepTax_localfasta_9606_7897_7918_7955_34765_7739_51511_7719_137246_75743_7868_7741_7764_7740_7227_6087.clustalo.gt01.lg.fasttree
@@ -383,34 +395,43 @@ METHODS_DRAFT.md
 /Downstream_Analysis/extant_receptors/results/class_set_odorants.csv
 /Downstream_Analysis/extant_receptors/results/exp_pred_common_pairs.csv
 /Downstream_Analysis/extant_receptors/results/pathway_by_cluster.csv
-/Downstream_Analysis/ancestral_receptors/results/checkpoints.csv
-/Downstream_Analysis/ancestral_receptors/results/clamped_nodes.csv
-/Downstream_Analysis/ancestral_receptors/results/composition_null.csv
 /Downstream_Analysis/ancestral_receptors/results/duplication_branches.csv
-/Downstream_Analysis/ancestral_receptors/results/endpoint_overlay.csv
-/Downstream_Analysis/ancestral_receptors/results/founder_ligands.csv
-/Downstream_Analysis/ancestral_receptors/results/independence_null.csv
 /Downstream_Analysis/ancestral_receptors/results/node_sizes.csv
 /Downstream_Analysis/ancestral_receptors/results/nodes_0_to_2_functional_groups.csv
-/Downstream_Analysis/ancestral_receptors/results/orthogonality_loss_definitions.csv
 /Downstream_Analysis/ancestral_receptors/results/pairwise_jaccard.csv
 /Downstream_Analysis/ancestral_receptors/results/pattern_descriptors.csv
 /Downstream_Analysis/ancestral_receptors/results/pattern_functional_groups.csv
 /Downstream_Analysis/ancestral_receptors/results/side_descriptors.csv
 /Downstream_Analysis/ancestral_receptors/results/side_functional_groups.csv
-/Downstream_Analysis/ancestral_receptors/results/stages.csv
 /Downstream_Analysis/ancestral_receptors/results/threshold_sweep.csv
 /Downstream_Analysis/ancestral_receptors/results/top_odour_tags.csv
-/Downstream_Analysis/ancestral_receptors/results/trajectory_blanked.csv
 /Downstream_Analysis/ancestral_receptors/results/trajectory_without_measurements.csv
 
 # Supplementary_Material: analyses that are not part of the Supplementary Information.
 /Supplementary_Material/model_errors/
+/Supplementary_Material/model_comparison/
 /Supplementary_Material/default_cut_matrix/
 /Supplementary_Material/class_and_cluster_chemistry/
 /Supplementary_Material/biosynthetic_pathway/
 /Supplementary_Material/barcode_perception/
 /Supplementary_Material/aquatic_origin/
 /Supplementary_Material/m2or_acids_and_aromatics/
-/Supplementary_Material/model_benchmark/
 /Supplementary_Material/supplementary_figures.py
+
+# model_benchmark: the notebook, the scores it reads and the figures are tracked; the split files,
+# the per-pair identity table, the scoring code of the deposit and the working reports are not.
+/Supplementary_Material/model_benchmark/splits/
+/Supplementary_Material/model_benchmark/note1_analysis.py
+/Supplementary_Material/model_benchmark/note1_figures.py
+/Supplementary_Material/model_benchmark/identity_stratification.py
+/Supplementary_Material/model_benchmark/*.md
+/Supplementary_Material/model_benchmark/Tables/*.md
+/Supplementary_Material/model_benchmark/Tables/identity_per_pair.csv
+/Supplementary_Material/model_benchmark/Tables/identity_stratification.csv
+/Supplementary_Material/model_benchmark/Tables/ancestral_identity.csv
+/Supplementary_Material/model_benchmark/Tables/note1_runs.csv
+/Supplementary_Material/model_benchmark/Tables/benchmark_summary.csv
+/Supplementary_Material/model_benchmark/Tables/per_receptor_macro.csv
+/Supplementary_Material/model_benchmark/Tables/baseline_sensitivity.csv
+/Supplementary_Material/model_benchmark/Figures/*
+!/Supplementary_Material/model_benchmark/Figures/benchmark_scores.svg
