@@ -53,3 +53,13 @@ def custom_plots():
         "axes.grid": False,
         "figure.dpi": 200,
     }
+
+def supplementary_plots():
+    """The shared parameters with the look of the main and Extended Data figures.
+
+    Arial, axis titles in black, and tick labels, numbers and axes in grey (#595959).
+    """
+    style = custom_plots()
+    style["font.sans-serif"] = ["Arial", "Liberation Sans", "Helvetica", "DejaVu Sans"]
+    style["axes.labelcolor"] = "black"
+    return style

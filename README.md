@@ -1,7 +1,7 @@
 # Gene duplication shaped the origin and evolution of the vertebrate olfactory combinatorial code
 
 [![Preprint](https://img.shields.io/badge/preprint-bioRxiv-b31b1b)](https://doi.org/10.64898/2026.08.31.747588)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.22178952-1682D4)](https://doi.org/10.5281/zenodo.22178952)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25233699-1682D4)](https://doi.org/10.5281/zenodo.25233699)
 [![Model](https://img.shields.io/badge/model-PLinter-blueviolet)](https://github.com/cgenomicslab/PLinter)
 [![Data](https://img.shields.io/badge/data-M2OR-informational)](https://m2or.chemsensim.fr/)
 
@@ -78,8 +78,16 @@ scripts/               download, checks, shared code
 ## Data and citation
 
 Large files are archived on Zenodo at
-[10.5281/zenodo.22178952](https://doi.org/10.5281/zenodo.22178952), with a SHA-256 for each
-in [`zenodo_manifest.json`](zenodo_manifest.json). `download_zenodo_data.py` checks them on
-arrival.
+[10.5281/zenodo.25233699](https://doi.org/10.5281/zenodo.25233699) (version 2), with a SHA-256 for
+each in [`zenodo_manifest.json`](zenodo_manifest.json). The DOI
+[10.5281/zenodo.22178952](https://doi.org/10.5281/zenodo.22178952) always points to the
+latest version. `download_zenodo_data.py` checks the files on arrival.
+
+Two more archives of the record, each with its own README:
+
+- `--trees`: the 584 six-species receptors aligned with six methods, and every tree and bootstrap
+  file behind Fig. 1d and the Extended Data trees.
+- `--benchmark`: Supplementary Note 1.2. The split files, the predictions of every model on them,
+  the Boltz-2 runs, the scoring code and the tables.
 
 Code is released under [`LICENSE`](LICENSE).

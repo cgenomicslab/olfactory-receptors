@@ -50,18 +50,16 @@ RUNS = _ZENODO_RUNS if _ZENODO_RUNS.is_dir() else _ARCHIVE_RUNS
 RUN_METRICS = (REPO / "Downstream_Analysis/predictions/model_run_evaluation_metrics.csv"
                if _ZENODO_RUNS.is_dir() else _ARCHIVE_RUNS / "Runs_Model_Evaluation_Metrics.csv")
 
-# Text sizes of the supplementary figures, the same as the paper's Fig. 3 panels: every figure is
-# drawn at 288 x 216 pt and placed in Inkscape without scaling.
-TEXT_SIZES = {"axes.titlesize": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7,
-              "legend.fontsize": 7}
-
 # Descriptors that mark the acid/dairy cluster of the paper (Table 1, cluster I).
 ACID_CLUSTER_DESCRIPTORS = {"acidic", "sour", "cheesy"}
 
-# The two founding duplications, as tree labels: paper node 0 -> 1 and paper node 2 -> 5.
+# The two founding branches, as tree labels: paper node 0 -> 1 and paper node 0 -> 5, the same two
+# branches the paper tests. Node 2, the class II ancestor, is skipped: its only children are node 5
+# and the long-branch receptor OR2AT4, and its own sequence is the least certain of the three
+# (mean posterior 0.73 against 0.87 at node 5).
 FOUNDING_DUPLICATIONS = {
     "duplication 1 (node 0 -> 1), carboxylic acid": ("node_1", "node_2", "carboxylic_acid"),
-    "duplication 2 (node 2 -> 5), aromatic ring": ("node_3", "node_6", "aromatic_ring"),
+    "duplication 2 (node 0 -> 5), aromatic ring": ("node_1", "node_6", "aromatic_ring"),
 }
 
 
@@ -81,12 +79,12 @@ def rank_fill(scores, calibration_map, factor=1.0, tested=None):
     scores : ndarray
         Model probabilities, receptors x odorants.
     calibration_map : IsotonicRegression
-        Map from model score to measured binding frequency.
+        Map from model score to the binding frequency of the experimental pairs.
     factor : float
         Multiple of N to call.
     tested : ndarray of bool, optional
         True where a measurement exists. Those cells are left out of the ranking, as in the
-        density fill; the measured values are written over them by the caller.
+        density fill; the experimental values are written over them by the caller.
 
     Returns
     -------
@@ -112,7 +110,7 @@ def cut_fill(scores, cut):
 
 
 def overlay(calls, data):
-    """Write the measured values over the calls, as the hybrid matrix does."""
+    """Write the experimental values over the calls, as the hybrid matrix does."""
     return np.where(data.tested, data.experimental, calls).astype(int)
 
 
@@ -183,10 +181,11 @@ def cluster_perception(odorant_ids, labels, tags_by_odorant, is_acid, k=ac.N_CLU
     enrichment = ac.tag_enrichment(odorant_ids, labels, tags_by_odorant, k=k)
     significant = ac.significant_enrichment(enrichment)
 
-    themes = set()
-    for theme_descriptors, theme_name, _ in ac.THEME_RULES:
-        if significant.tag.isin(theme_descriptors).any():
-            themes.add(theme_name)
+    # One theme per cluster, exactly as Table 1 names them: a cluster takes the theme that most of
+    # its enriched descriptors belong to, and a cluster left without one is named after its top
+    # descriptor. Only clusters with a significant enrichment are named.
+    info, _ = ac.name_clusters(enrichment, labels, k=k)
+    themes = {info[c]["name"] for c in range(k) if (significant.cluster == c).any()}
 
     acid_share = [is_acid[labels == cluster].mean() if (labels == cluster).any() else 0.0
                   for cluster in range(k)]
@@ -220,7 +219,7 @@ def extant_summary(matrix, inputs, n_init=6000):
     summary = {"called_cells": int(matrix.sum()),
                "odorants_with_a_call": int((matrix.sum(0) > 0).sum())}
 
-    # Tuning breadth (Fig. 2b)
+    # Tuning breadth (Fig. 2d)
     breadth = ac.tuning_breadth(matrix, data.receptor_ids, inputs.class_of)
     summary["median_ligands_class_I"] = float(np.median(breadth["class_I"]))
     summary["median_ligands_class_II"] = float(np.median(breadth["class_II"]))
@@ -241,7 +240,7 @@ def extant_summary(matrix, inputs, n_init=6000):
                   [int(inputs.is_acid[only_II].sum()), int((~inputs.is_acid[only_II]).sum())]]
     summary["acid_class_I_only_vs_class_II_only_P"] = fisher_exact(acid_table)[1]
 
-    # The six activation clusters (Fig. 2e, Table 1)
+    # The six activation clusters (Fig. 2b, Table 1)
     bound = matrix.sum(0) > 0
     clustered_ids = inputs.odorant_ids[bound]
     distance = ac.jaccard_distance_between_columns(matrix[:, bound])

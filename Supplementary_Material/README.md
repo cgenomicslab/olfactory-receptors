@@ -22,7 +22,9 @@ the per-node runs (`python scripts/download_zenodo_data.py --asr`).
 
 `model_benchmark` starts from the scores of finished runs, stored in its `Tables/`, because
 retraining the models needs a GPU and each model's own code. `make_splits.py` wrote the splits and
-`score_benchmark.py` scored the predictions.
+`score_benchmark.py` scored the predictions. The split files and the predictions are in the Zenodo
+archive (`python scripts/download_zenodo_data.py --benchmark`); the Boltz-2 cell of the notebook
+needs the split files.
 
 `robustness_checks.py` holds what the notebooks share: the other calling rules, and the code
 that recomputes the extant and ancestral results on any set of calls, so every check

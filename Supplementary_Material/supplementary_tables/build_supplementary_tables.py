@@ -141,6 +141,11 @@ def panels():
     return [("", frame)], title
 
 
+def paper_terms(frame):
+    """Rename analysis columns to the words of the paper: activation profile for barcode, pairs for cells."""
+    return frame.rename(columns=lambda name: name.replace("barcode", "profile").replace("called_cells", "called_pairs"))
+
+
 def cluster_numbers():
     """PAM label -> "C1".."C6", the cluster numbering of Table 1 and the figures."""
     clusters = pd.read_csv(REF / "odorant_clusters.csv")
@@ -215,7 +220,7 @@ def model_comparison():
               ("Every predictor on the three splits, mean and s.d. over the five seeds",
                pd.read_csv(benchmark / "benchmark_scores.csv")),
               ("Every run behind those means", pd.read_csv(benchmark / "benchmark_runs.csv")),
-              ("The protein-ligand interaction model against EvOlf and against the lookup",
+              ("The protein-ligand interaction model against EvOlf and against kNN",
                pd.read_csv(benchmark / "benchmark_contrasts.csv")),
               ("Boltz-2 on a balanced sample of the seed 0 test pairs",
                pd.read_csv(benchmark / "boltz_scores.csv"))]
@@ -226,12 +231,12 @@ def model_comparison():
 def calling_rule_and_runs():
     rules = SUPP / "calling_rule/Tables"
     runs = SUPP / "model_runs/Tables"
-    blocks = [("Extant results under each calling rule", pd.read_csv(rules / "extant_by_calling_rule.csv")),
+    blocks = [("Extant results under each calling rule", paper_terms(pd.read_csv(rules / "extant_by_calling_rule.csv"))),
               ("Ancestral results under each calling rule", pd.read_csv(rules / "ancestral_by_calling_rule.csv")),
-              ("Barcode and odour-descriptor distance under each calling rule",
-               pd.read_csv(rules / "perception_by_calling_rule.csv")),
+              ("Activation-profile and odour-descriptor distance under each calling rule",
+               paper_terms(pd.read_csv(rules / "perception_by_calling_rule.csv"))),
               ("The matrix at fixed probability cuts", pd.read_csv(rules / "matrix_at_fixed_cuts.csv")),
-              ("Extant results from each training run", pd.read_csv(runs / "extant_by_run.csv")),
+              ("Extant results from each training run", paper_terms(pd.read_csv(runs / "extant_by_run.csv"))),
               ("Ancestral results from each training run", pd.read_csv(runs / "ancestral_by_run.csv"))]
     title = "Supplementary Table 6 | The main results under other calling rules and from each training run"
     return blocks, title
@@ -242,10 +247,12 @@ def cluster_number():
     blocks = [("k from 2 to 12", pd.read_csv(tables / "k_scan.csv")),
               ("Odour descriptors shuffled among the odorants", pd.read_csv(tables / "shuffled_descriptors.csv")),
               ("Re-clustering of random 80% subsamples", pd.read_csv(tables / "subsample_summary.csv")),
+              ("Re-clusterings in which a cluster takes each odour theme (% of 200), clusters named as in Table 1",
+               pd.read_csv(tables / "theme_recurrence.csv")),
               ("Other clustering methods", pd.read_csv(tables / "other_methods.csv")),
               ("Odorants equally distant from two medoids", pd.read_csv(tables / "tied_odorants.csv")),
-              ("Barcode distance against odour-descriptor distance, without clustering",
-               pd.read_csv(tables / "mantel_barcode_descriptor.csv"))]
+              ("Activation-profile distance against odour-descriptor distance, without clustering",
+               paper_terms(pd.read_csv(tables / "mantel_barcode_descriptor.csv")))]
     return blocks
 
 
