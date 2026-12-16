@@ -1,8 +1,8 @@
 {
   "record_title": "Data for: Gene duplication shaped the origin and evolution of the vertebrate olfactory combinatorial code",
-  "version": "v1",
-  "zenodo_record_id": "22178953",
-  "doi": "10.5281/zenodo.22178953",
+  "version": "v2",
+  "zenodo_record_id": "25233699",
+  "doi": "10.5281/zenodo.25233699",
   "_help": "After publishing, set zenodo_record_id to the NUMERIC id from the record URL (https://zenodo.org/records/<id>). Use the version-specific id, not the concept DOI, so the checksums below stay valid.",
   "assets": {
     "predictions": {
@@ -18,13 +18,6 @@
       "destination": "Model_Inputs/Embeddings",
       "description": "MolFormer ligand embeddings, (754, 768), indexed by smiles_id to join the prediction matrices.",
       "bytes": 4359430
-    },
-    "embeddings_pooled": {
-      "filename": "olfactory_receptor_protein_embeddings_pooled_v1.zip",
-      "sha256": "72169283d37ef402316ec20bfe0e3263ae4aba07278f4795cb9d71158ff119fc",
-      "destination": "Model_Inputs/Embeddings/proteins",
-      "bytes": 9665801,
-      "description": "Mean-pooled (N, 960) ESM-C 300M matrices. This is what the model consumes."
     },
     "embeddings_gpcr": {
       "filename": "olfactory_receptor_protein_embeddings_gpcr_v1.zip",
@@ -56,37 +49,64 @@
     },
     "chemical_space": {
       "filename": "olfactory_receptor_chemical_space_v2.zip",
-      "sha256": "16eb33d6f2bd8b21dced124556593af4c77285c1ea1bb584628e8342bd2414e2",
+      "sha256": "90249c6a90563147290c6b8f8c9b1a9af8683f2cd71b08fb4a624fd7faad13d3",
       "destination": "Chemicals",
-      "bytes": 183616868,
+      "bytes": 183511745,
       "description": "Derived data for the odorant vs natural-product analysis on COCONUT 08-2026: the 730,571-molecule analysis table (universe.parquet), the embedding row index, the UMAP of the full 768-dimensional MoLFormer embedding, cached COCONUT parent structures, and the per-molecule source-organism habitat table."
+    },
+    "chemical_space_embeddings": {
+      "filename": "olfactory_receptor_chemical_space_embeddings_v1.zip",
+      "sha256": "4ab9fc25327118d435882d77c8e1198725e88e6177c8cf5121740c1c5307dd2d",
+      "destination": "Chemicals",
+      "bytes": 2074494614,
+      "description": "The (726,407, 768) MoLFormer embedding of the chemical universe (results/embeddings.npy), rows in the order of results/embed_index.csv; read by c04-c06. Large."
+    },
+    "six_species_trees": {
+      "filename": "olfactory_receptor_six_species_trees_v1.zip",
+      "sha256": "6778e45b041e6f886b2dc5d1534da4cd4056cc1de5a914883a527fbfe7d12b0f",
+      "destination": "Phylogenetic_Analysis/data",
+      "bytes": 46794862,
+      "description": "The 584 six-species receptors aligned with six methods, every tree and bootstrap file behind Fig. 1d and the Extended Data trees, with its own README. Extracts to six_species_trees/."
+    },
+    "model_benchmark": {
+      "filename": "olfactory_receptor_model_benchmark_v1.zip",
+      "sha256": "b1e0c0ce638243d208abee8c8582321d66d2fbbe31517744934630f4b3a1a2de",
+      "destination": "Supplementary_Material",
+      "bytes": 458287302,
+      "description": "Supplementary Note 1.2: the split files, the predictions of every model on them, the Boltz-2 runs, the scoring code and the tables, with its own README. Extracts to model_benchmark/."
     }
   },
   "default_assets": [
-    "predictions",
-    "embeddings_molecules",
-    "embeddings_pooled"
+    "predictions"
   ],
   "groups": {
     "predictions": [
       "predictions"
     ],
     "embeddings": [
-      "embeddings_molecules",
-      "embeddings_pooled"
+      "embeddings_gpcr",
+      "embeddings_reference_tree"
     ],
     "embeddings-full": [
-      "embeddings_molecules",
-      "embeddings_pooled",
       "embeddings_gpcr",
+      "embeddings_reference_tree",
       "embeddings_m2or",
-      "embeddings_reference_tree"
+      "embeddings_molecules"
     ],
     "chemicals": [
       "chemical_space"
     ],
     "asr": [
       "asr_node_runs"
+    ],
+    "chemical-embeddings": [
+      "chemical_space_embeddings"
+    ],
+    "trees": [
+      "six_species_trees"
+    ],
+    "benchmark": [
+      "model_benchmark"
     ]
   },
   "_help_groups": "Each key becomes a --flag on download_zenodo_data.py. Add a group here, not in the script."

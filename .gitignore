@@ -435,3 +435,14 @@ METHODS_DRAFT_*.md
 /Supplementary_Material/model_benchmark/Tables/baseline_sensitivity.csv
 /Supplementary_Material/model_benchmark/Figures/*
 !/Supplementary_Material/model_benchmark/Figures/benchmark_scores.svg
+
+# Zenodo archives extracted by scripts/download_zenodo_data.py --trees and --benchmark
+/Phylogenetic_Analysis/data/six_species_trees/
+/Supplementary_Material/model_benchmark/boltz/
+/Supplementary_Material/model_benchmark/results/
+/Supplementary_Material/model_benchmark/code/
+/Supplementary_Material/model_benchmark/scoring/
+/Supplementary_Material/model_benchmark/similarity/
+/Supplementary_Material/model_benchmark/tables/
+/Supplementary_Material/model_benchmark/figures/
+/Supplementary_Material/model_benchmark/MANIFEST.sha256
