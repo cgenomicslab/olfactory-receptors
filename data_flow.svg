@@ -147,13 +147,13 @@
         <circle cx="548" cy="134" r="2.6" fill="#557c99"/>
         <path d="M 524,147 H 548" fill="none" stroke="#557c99" stroke-width="1.3"/>
         <circle cx="548" cy="147" r="2.6" fill="#557c99"/>
-        <circle cx="484" cy="85.25" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
-        <circle cx="526" cy="62.5" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
-        <circle cx="498" cy="108.0" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
-        <circle cx="530" cy="88.5" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
-        <circle cx="512" cy="127.5" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
-        <circle cx="532" cy="114.5" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
-        <circle cx="524" cy="140.5" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+        <polygon points="488.60,85.25 486.30,89.23 481.70,89.23 479.40,85.25 481.70,81.27 486.30,81.27" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="530.60,62.50 528.30,66.48 523.70,66.48 521.40,62.50 523.70,58.52 528.30,58.52" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="502.60,108.00 500.30,111.98 495.70,111.98 493.40,108.00 495.70,104.02 500.30,104.02" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="534.60,88.50 532.30,92.48 527.70,92.48 525.40,88.50 527.70,84.52 532.30,84.52" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="516.60,127.50 514.30,131.48 509.70,131.48 507.40,127.50 509.70,123.52 514.30,123.52" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="536.60,114.50 534.30,118.48 529.70,118.48 527.40,114.50 529.70,110.52 534.30,110.52" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
+        <polygon points="528.60,140.50 526.30,144.48 521.70,144.48 519.40,140.50 521.70,136.52 526.30,136.52" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
         </g>
         <rect x="560" y="51" width="10" height="10" rx="1.5" fill="#f3e4e8"/>
         <rect x="573" y="51" width="10" height="10" rx="1.5" fill="#7f1734"/>
@@ -251,7 +251,7 @@
         <rect x="677" y="142" width="10" height="10" rx="1.5" fill="#e3ebf0"/>
         <rect x="690" y="142" width="10" height="10" rx="1.5" fill="#e3ebf0"/>
         <rect x="703" y="142" width="10" height="10" rx="1.5" fill="#e3ebf0"/>
-        <circle cx="548" cy="178" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+        <polygon points="552.60,178.00 550.30,181.98 545.70,181.98 543.40,178.00 545.70,174.02 550.30,174.02" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
         <rect x="560" y="173" width="10" height="10" rx="1.5" fill="#555555"/>
         <rect x="573" y="173" width="10" height="10" rx="1.5" fill="#555555"/>
         <rect x="586" y="173" width="10" height="10" rx="1.5" fill="#555555"/>
@@ -264,7 +264,7 @@
         <rect x="677" y="173" width="10" height="10" rx="1.5" fill="#555555"/>
         <rect x="690" y="173" width="10" height="10" rx="1.5" fill="#555555"/>
         <rect x="703" y="173" width="10" height="10" rx="1.5" fill="#ebebeb"/>
-        <circle cx="548" cy="191" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+        <polygon points="552.60,191.00 550.30,194.98 545.70,194.98 543.40,191.00 545.70,187.02 550.30,187.02" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
         <rect x="560" y="186" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="573" y="186" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="586" y="186" width="10" height="10" rx="1.5" fill="#ebebeb"/>
@@ -277,7 +277,7 @@
         <rect x="677" y="186" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="690" y="186" width="10" height="10" rx="1.5" fill="#b3b3b3"/>
         <rect x="703" y="186" width="10" height="10" rx="1.5" fill="#ebebeb"/>
-        <circle cx="548" cy="204" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+        <polygon points="552.60,204.00 550.30,207.98 545.70,207.98 543.40,204.00 545.70,200.02 550.30,200.02" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
         <rect x="560" y="199" width="10" height="10" rx="1.5" fill="#b3b3b3"/>
         <rect x="573" y="199" width="10" height="10" rx="1.5" fill="#555555"/>
         <rect x="586" y="199" width="10" height="10" rx="1.5" fill="#b3b3b3"/>
@@ -290,7 +290,7 @@
         <rect x="677" y="199" width="10" height="10" rx="1.5" fill="#b3b3b3"/>
         <rect x="690" y="199" width="10" height="10" rx="1.5" fill="#b3b3b3"/>
         <rect x="703" y="199" width="10" height="10" rx="1.5" fill="#ebebeb"/>
-        <circle cx="548" cy="217" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+        <polygon points="552.60,217.00 550.30,220.98 545.70,220.98 543.40,217.00 545.70,213.02 550.30,213.02" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
         <rect x="560" y="212" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="573" y="212" width="10" height="10" rx="1.5" fill="#b3b3b3"/>
         <rect x="586" y="212" width="10" height="10" rx="1.5" fill="#555555"/>
@@ -303,7 +303,7 @@
         <rect x="677" y="212" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="690" y="212" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="703" y="212" width="10" height="10" rx="1.5" fill="#b3b3b3"/>
-        <circle cx="548" cy="230" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+        <polygon points="552.60,230.00 550.30,233.98 545.70,233.98 543.40,230.00 545.70,226.02 550.30,226.02" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
         <rect x="560" y="225" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="573" y="225" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="586" y="225" width="10" height="10" rx="1.5" fill="#b3b3b3"/>
@@ -316,7 +316,7 @@
         <rect x="677" y="225" width="10" height="10" rx="1.5" fill="#b3b3b3"/>
         <rect x="690" y="225" width="10" height="10" rx="1.5" fill="#b3b3b3"/>
         <rect x="703" y="225" width="10" height="10" rx="1.5" fill="#555555"/>
-        <circle cx="548" cy="243" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+        <polygon points="552.60,243.00 550.30,246.98 545.70,246.98 543.40,243.00 545.70,239.02 550.30,239.02" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
         <rect x="560" y="238" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="573" y="238" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="586" y="238" width="10" height="10" rx="1.5" fill="#ebebeb"/>
@@ -329,7 +329,7 @@
         <rect x="677" y="238" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="690" y="238" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="703" y="238" width="10" height="10" rx="1.5" fill="#ebebeb"/>
-        <circle cx="548" cy="256" r="3.4" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2"/>
+        <polygon points="552.60,256.00 550.30,259.98 545.70,259.98 543.40,256.00 545.70,252.02 550.30,252.02" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round"/>
         <rect x="560" y="251" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="573" y="251" width="10" height="10" rx="1.5" fill="#ebebeb"/>
         <rect x="586" y="251" width="10" height="10" rx="1.5" fill="#ebebeb"/>
