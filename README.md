@@ -61,30 +61,11 @@ To follow the analysis, read the folders in the order of the paper. Each has its
 
 ## The data flow
 
-```
-   M2OR bioassays                        odorant SMILES
-   (52,175 pairs)                        (754 molecules)
-         |                                      |
-         v                                      v
-  receptor sequences  --> ESM-C 300M      MoLFormer
-         |                (960-d)          (768-d)
-         |                    \              /
-         |                     \            /
-   Phylogenetic_Analysis         [ binding model ]  -- 5 runs
-   433 human ORs                        |
-         |                              v
-         v                    median probability per pair
-   Ancestral_Receptor_               /        \
-   Reconstruction         ASR matrix          reference matrix
-   432 nodes              (432 x 754)         (584 x 754)
-                                   \          /
-                                    v        v
-                              Downstream_Analysis
-```
+![The data flow: the binding model trained on the M2OR bioassays scores the receptors of the phylogeny and their reconstructed ancestors against 754 odorants](data_flow.svg)
 
 ---
 
-## Data
+## Zenodo
 
 Large files are archived on Zenodo at
 [10.5281/zenodo.25233699](https://doi.org/10.5281/zenodo.25233699), with a SHA-256 for
@@ -95,10 +76,10 @@ predictions by default and checks every file on arrival. The rest is fetched wit
 |---|---|
 | `--predictions` | the binding probabilities of the five runs and their median, for the extant and the ancestral receptors |
 | `--embeddings` | ESM-C embeddings of the class A GPCRs and of the six-species receptors |
-| `--embeddings-full` | the same, plus the M2OR receptors and the MoLFormer embeddings of the odorants |
+| `--embeddings-full` | the same, plus the receptors of the M2OR bioassays and the MoLFormer embeddings of the odorants tested in them |
 | `--asr` | the IQ-TREE run of every ancestral node |
 | `--chemicals` | the tables and the map of the odorants and natural products |
-| `--chemical-embeddings` | the MoLFormer embeddings of the odorants and natural products |
+| `--chemical-embeddings` | the MoLFormer embeddings of the natural products and of all the odorants (those of the bioassays, GoodScents and Leffingwell) |
 | `--trees` | the six-species receptors aligned with six methods, and every tree and bootstrap file behind Fig. 1d and the Extended Data trees |
 | `--benchmark` | Supplementary Note 1.2: the split files, the predictions of every model on them, the Boltz-2 runs, the scoring code and the tables |
 
