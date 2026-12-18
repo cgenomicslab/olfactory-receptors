@@ -1,7 +1,7 @@
 # Gene duplication shaped the origin and evolution of the vertebrate olfactory combinatorial code
 
 [![Preprint](https://img.shields.io/badge/preprint-bioRxiv-b31b1b)](https://doi.org/10.64898/2026.08.31.747588)
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25233699-1682D4)](https://doi.org/10.5281/zenodo.25233699)
+[![Zenodo](https://img.shields.io/badge/zenodo-10.5281%2Fzenodo.25233699-1682D4)](https://doi.org/10.5281/zenodo.25233699)
 [![Model](https://img.shields.io/badge/model-PLinter-blueviolet)](https://github.com/cgenomicslab/PLinter)
 [![Data](https://img.shields.io/badge/data-M2OR-informational)](https://m2or.chemsensim.fr/)
 
