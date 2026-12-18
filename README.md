@@ -48,6 +48,15 @@ Supplementary_Material/ the analyses behind the Supplementary Notes and Tables
 scripts/               download, checks, shared code
 ```
 
+To follow the analysis, read the folders in the order of the paper. Each has its own README.
+
+1. [`Phylogenetic_Analysis/`](Phylogenetic_Analysis/): the trees and the two receptor classes
+2. [`Downstream_Analysis/extant_receptors/`](Downstream_Analysis/extant_receptors/): the activation matrix of the human receptors and its six clusters
+3. [`Ancestral_Receptor_Reconstruction/`](Ancestral_Receptor_Reconstruction/): the ancestral sequences
+4. [`Downstream_Analysis/ancestral_receptors/`](Downstream_Analysis/ancestral_receptors/) and [`Structures/`](Structures/): what the first ancestors bind, and their binding sites
+5. [`Downstream_Analysis/combinatorial_code/`](Downstream_Analysis/combinatorial_code/): the code through time
+6. [`Chemicals/`](Chemicals/): odorants among natural products
+
 ---
 
 ## The data flow
@@ -75,19 +84,22 @@ scripts/               download, checks, shared code
 
 ---
 
-## Data and citation
+## Data
 
 Large files are archived on Zenodo at
-[10.5281/zenodo.25233699](https://doi.org/10.5281/zenodo.25233699) (version 2), with a SHA-256 for
-each in [`zenodo_manifest.json`](zenodo_manifest.json). The DOI
-[10.5281/zenodo.22178952](https://doi.org/10.5281/zenodo.22178952) always points to the
-latest version. `download_zenodo_data.py` checks the files on arrival.
+[10.5281/zenodo.25233699](https://doi.org/10.5281/zenodo.25233699), with a SHA-256 for
+each in [`zenodo_manifest.json`](zenodo_manifest.json). `download_zenodo_data.py` fetches the
+predictions by default and checks every file on arrival. The rest is fetched with a flag:
 
-Two more archives of the record, each with its own README:
-
-- `--trees`: the 584 six-species receptors aligned with six methods, and every tree and bootstrap
-  file behind Fig. 1d and the Extended Data trees.
-- `--benchmark`: Supplementary Note 1.2. The split files, the predictions of every model on them,
-  the Boltz-2 runs, the scoring code and the tables.
+| Flag | Holds |
+|---|---|
+| `--predictions` | the binding probabilities of the five runs and their median, for the extant and the ancestral receptors |
+| `--embeddings` | ESM-C embeddings of the class A GPCRs and of the six-species receptors |
+| `--embeddings-full` | the same, plus the M2OR receptors and the MoLFormer embeddings of the odorants |
+| `--asr` | the IQ-TREE run of every ancestral node |
+| `--chemicals` | the tables and the map of the odorants and natural products |
+| `--chemical-embeddings` | the MoLFormer embeddings of the odorants and natural products |
+| `--trees` | the six-species receptors aligned with six methods, and every tree and bootstrap file behind Fig. 1d and the Extended Data trees |
+| `--benchmark` | Supplementary Note 1.2: the split files, the predictions of every model on them, the Boltz-2 runs, the scoring code and the tables |
 
 Code is released under [`LICENSE`](LICENSE).
